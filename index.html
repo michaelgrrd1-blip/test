@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux 60ème Anniversaire !</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --green-dark: #2d5a27;
+      --green: #3d7a35;
+      --green-light: #5a9e50;
+      --cream: #fdf8f0;
+      --white: #ffffff;
+    }
+
+    body {
+      background: var(--cream);
+      font-family: 'Lato', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, var(--green-light) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.15) 0%, transparent 70%);
+    }
+
+    /* confetti leaves */
+    .leaves {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .leaf {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.18;
+      animation: drift linear infinite;
+    }
+
+    @keyframes drift {
+      0%   { transform: translateY(-80px) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.18; }
+      90%  { opacity: 0.18; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .hero-badge {
+      background: var(--gold);
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 0.5rem 1.6rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      position: relative;
+    }
+
+    .hero h1 .num {
+      color: var(--gold-light);
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.85);
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      margin-top: 1rem;
+      letter-spacing: 0.05em;
+      position: relative;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-hint::after { content: ' ↓'; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ── VOUCHER ── */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .voucher {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(45,90,39,0.15), 0 4px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .voucher-header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .voucher-icon {
+      font-size: 3.5rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+
+    .voucher-header-text h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: 1.8rem;
+    }
+
+    .voucher-header-text p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+
+    .voucher-stamp {
+      margin-left: auto;
+      width: 90px;
+      height: 90px;
+      border: 4px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+      line-height: 1.3;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .voucher-body {
+      padding: 2.5rem 3rem;
+    }
+
+    .voucher-to {
+      font-size: 1rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .voucher-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--green-dark);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .voucher-desc {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 2rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      border: 1.5px solid #e8e0d0;
+    }
+
+    .service-card .ico { font-size: 2rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.9rem; color: #555; font-weight: 600; }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .voucher-footer {
+      background: #f9f5ed;
+      border-top: 1px dashed #ddd;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    .validity { font-style: italic; }
+
+    /* ── DATE CHOOSER ── */
+    .date-section {
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(45,90,39,0.1);
+      padding: 3rem;
+      margin-top: 2rem;
+    }
+
+    .date-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .date-section > p {
+      color: #777;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .presence-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .presence-btn {
+      border: 2.5px solid #ddd;
+      background: none;
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .presence-btn:hover { border-color: var(--green); background: #f0f8ee; }
+
+    .presence-btn.active {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #f0f8ee, #e6f5e2);
+      box-shadow: 0 4px 16px rgba(61,122,53,0.2);
+    }
+
+    .presence-btn .pico { font-size: 2.2rem; display: block; margin-bottom: 0.5rem; }
+    .presence-btn strong { display: block; font-size: 1rem; color: var(--green-dark); }
+    .presence-btn span { font-size: 0.82rem; color: #888; }
+
+    .date-form { display: none; }
+    .date-form.visible { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      color: #333;
+      transition: border-color 0.2s;
+      background: var(--cream);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .info-box {
+      background: #f0f8ee;
+      border-left: 4px solid var(--green);
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .info-box.visible { display: block; animation: fadeIn 0.3s ease; }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 1rem 2.5rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(45,90,39,0.35);
+    }
+
+    /* ── SUCCESS ── */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .success-box.visible { display: block; }
+
+    .success-box .big-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .success-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .success-box p { color: #666; line-height: 1.7; font-size: 1rem; }
+
+    .chosen-date {
+      display: inline-block;
+      background: var(--green-dark);
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    /* ── MESSAGE ── */
+    .message-section {
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .message-card {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: '❝';
+      position: absolute;
+      top: -1rem;
+      left: 1.5rem;
+      font-size: 8rem;
+      color: rgba(255,255,255,0.07);
+      font-family: serif;
+    }
+
+    .message-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      line-height: 1.8;
+      font-style: italic;
+      position: relative;
+    }
+
+    .message-card .signature {
+      margin-top: 1.5rem;
+      font-family: 'Lato', sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #bbb;
+      font-size: 0.82rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .voucher-header, .voucher-body, .voucher-footer { padding: 1.5rem; }
+      .date-section { padding: 2rem 1.5rem; }
+      .voucher-stamp { display: none; }
+      .presence-choice { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="leaves" id="leaves"></div>
+
+  <div class="hero-badge">✨ Cadeau Spécial ✨</div>
+  <h1>Joyeux <span class="num">60</span><sup style="font-size:0.4em;vertical-align:top;margin-top:0.6em">ème</sup></h1>
+  <p class="hero-sub">Une journée pour toi, sans lever le petit doigt 🌿</p>
+
+  <span class="scroll-hint">Découvre ton cadeau</span>
+</section>
+
+
+<!-- VOUCHER + DATE -->
+<div class="section">
+
+  <!-- BON CADEAU -->
+  <div class="voucher">
+    <div class="voucher-header">
+      <div class="voucher-icon">🌿</div>
+      <div class="voucher-header-text">
+        <h2>Bon Cadeau</h2>
+        <p>Élagage & entretien du jardin</p>
+      </div>
+      <div class="voucher-stamp">
+        BON<br>POUR<br>★<br>60 ANS
+      </div>
+    </div>
+
+    <div class="voucher-body">
+      <div class="voucher-to">Offert à</div>
+      <div class="voucher-name">Papa 💚</div>
+
+      <p class="voucher-desc">
+        Pour tes 60 ans, on te offre une journée de tranquillité totale :
+        <strong>on s'occupe de tout le jardin</strong> à la maison de St Coulomb,
+        pendant que toi tu te reposes, tu profites de la mer, ou simplement tu ne fais <em>rien</em> — comme tu le mérites !
+      </p>
+
+      <div class="services">
+        <div class="service-card">
+          <div class="ico">✂️</div>
+          <p>Élagage des haies</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">🌱</div>
+          <p>Entretien du jardin</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">🍃</div>
+          <p>Ramassage des déchets</p>
+        </div>
+        <div class="service-card">
+          <div class="ico">😎</div>
+          <p>Tu te reposes !</p>
+        </div>
+      </div>
+
+      <div class="location-badge">📍 Maison de St Coulomb</div>
+    </div>
+
+    <div class="voucher-footer">
+      <span class="validity">Valable sur l'année 2026 • Sans date limite</span>
+      <span>🎁 Avec tout notre amour</span>
+    </div>
+  </div>
+
+
+  <!-- CHOIX DE DATE -->
+  <div class="date-section">
+    <h3>📅 Choisir une date</h3>
+    <p>Tu préfères qu'on s'en occupe quand tu es là… ou pendant ton absence&nbsp;?</p>
+
+    <div class="presence-choice">
+      <button class="presence-btn" id="btn-present" onclick="choosePresence('present')">
+        <span class="pico">🏡</span>
+        <strong>Je serai présent</strong>
+        <span>Je veux voir le résultat en direct !</span>
+      </button>
+      <button class="presence-btn" id="btn-absent" onclick="choosePresence('absent')">
+        <span class="pico">🌊</span>
+        <strong>Je serai absent</strong>
+        <span>Je rentre et c'est déjà nickel !</span>
+      </button>
+    </div>
+
+    <!-- FORM PRÉSENT -->
+    <div id="form-present" class="date-form">
+      <div class="info-box visible">
+        🌞 Super ! Dis-nous quand tu seras à St Coulomb et on planifie ça ensemble.
+      </div>
+      <form onsubmit="submitDate(event, 'present')">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date souhaitée</label>
+            <input type="date" id="date-present" required min="" />
+          </div>
+          <div class="form-group">
+            <label>Heure préférée</label>
+            <select id="heure-present">
+              <option value="matin">Matin (9h–12h)</option>
+              <option value="aprem">Après-midi (14h–17h)</option>
+              <option value="flexible">Flexible</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem">
+          <label>Un petit mot ? (facultatif)</label>
+          <textarea id="note-present" placeholder="Ex: je serai là dès le 15 juillet, plutôt le matin…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+          <span>🎉</span> Valider ma date
+        </button>
+      </form>
+    </div>
+
+    <!-- FORM ABSENT -->
+    <div id="form-absent" class="date-form">
+      <div class="info-box visible">
+        🏖️ Parfait ! Dis-nous la période de ton absence et on s'organise pour que tout soit impeccable à ton retour.
+      </div>
+      <form onsubmit="submitDate(event, 'absent')">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Absent du</label>
+            <input type="date" id="date-debut" required />
+          </div>
+          <div class="form-group">
+            <label>Absent jusqu'au</label>
+            <input type="date" id="date-fin" required />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem">
+          <label>Un petit mot ? (facultatif)</label>
+          <textarea id="note-absent" placeholder="Ex: on part du 10 au 20 août, venez quand vous voulez !"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">
+          <span>🎉</span> Valider ma période
+        </button>
+      </form>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success" class="success-box">
+      <span class="big-icon">🎊</span>
+      <h3>C'est noté !</h3>
+      <p>On a bien reçu ta préférence.<br>On planifie tout et on te tient au courant.</p>
+      <div id="success-detail" class="chosen-date"></div>
+      <p style="margin-top:1.5rem;color:#aaa;font-size:0.85rem">Merci de faire confiance à notre bonne volonté 😄</p>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- MESSAGE -->
+<div class="message-section">
+  <div class="message-card" style="max-width:700px;margin:0 auto">
+    <p>
+      60 ans, c'est le moment de poser les outils et de laisser les autres s'en occuper.
+      Toi, tu mérites de profiter de chaque moment de tes vacances à St Coulomb —
+      le jardin, on s'en charge avec tout notre amour.
+    </p>
+    <div class="signature">— Tes enfants qui t'aiment fort 💚</div>
+  </div>
+</div>
+
+
+<footer>🌿 Fait avec amour pour tes 60 ans · St Coulomb 2026</footer>
+
+
+<script>
+  // ── Leaves animation ──
+  const leafEmojis = ['🍃','🌿','🍀','🌱','☘️'];
+  const container = document.getElementById('leaves');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.classList.add('leaf');
+    el.textContent = leafEmojis[Math.floor(Math.random() * leafEmojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = (Math.random() * 15) + 's';
+    container.appendChild(el);
+  }
+
+  // ── Set min date ──
+  const today = new Date().toISOString().split('T')[0];
+  const dp = document.getElementById('date-present');
+  if (dp) dp.min = today;
+  const dd = document.getElementById('date-debut');
+  if (dd) dd.min = today;
+
+  // ── Presence choice ──
+  function choosePresence(type) {
+    document.getElementById('btn-present').classList.toggle('active', type === 'present');
+    document.getElementById('btn-absent').classList.toggle('active', type === 'absent');
+    document.getElementById('form-present').classList.toggle('visible', type === 'present');
+    document.getElementById('form-absent').classList.toggle('visible', type === 'absent');
+    document.getElementById('success').classList.remove('visible');
+
+    setTimeout(() => {
+      document.getElementById('form-' + type).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  // ── Submit ──
+  function submitDate(e, type) {
+    e.preventDefault();
+    let detail = '';
+
+    if (type === 'present') {
+      const d = document.getElementById('date-present').value;
+      const h = document.getElementById('heure-present').value;
+      const heureLabel = { matin: 'le matin (9h–12h)', aprem: "l'après-midi (14h–17h)", flexible: 'à une heure flexible' };
+      if (d) {
+        const dateStr = new Date(d).toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+        detail = `📅 ${dateStr} — ${heureLabel[h]}`;
+      }
+    } else {
+      const d1 = document.getElementById('date-debut').value;
+      const d2 = document.getElementById('date-fin').value;
+      if (d1 && d2) {
+        const fmt = d => new Date(d).toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
+        detail = `📅 Du ${fmt(d1)} au ${fmt(d2)}`;
+      }
+    }
+
+    document.getElementById('form-present').classList.remove('visible');
+    document.getElementById('form-absent').classList.remove('visible');
+
+    const suc = document.getElementById('success');
+    suc.classList.add('visible');
+    document.getElementById('success-detail').textContent = detail;
+
+    suc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+</body>
+</html>
